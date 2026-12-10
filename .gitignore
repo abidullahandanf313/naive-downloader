@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+history.json
+history.json.*
+*.log
+*.backup-*
+cookies*.txt

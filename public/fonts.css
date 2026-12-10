@@ -1,0 +1,42 @@
+/* Font families available everywhere in Naive.
+   The files come from Google Fonts (linked in the <head> of index.html and login.html) and are only downloaded when a font is actually used.
+   Use them as   font-family: var(--ff-lora);   or put the class   class="ff-lora"   on any element.
+   Type  var(--ff-  in your editor and it lists them all. */
+:root {
+  /* already in the app */
+  --ff-bricolage: "Bricolage Grotesque", system-ui, sans-serif;
+  --ff-crimson: "Crimson Pro", Georgia, serif;
+  --ff-poppins: "Poppins", system-ui, sans-serif;
+  --ff-inter: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;                    /* 400 to 700: the font of the forms */
+
+  /* added from Google Fonts */
+  --ff-space-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;      /* 400 700, italic */
+  --ff-marcellus: "Marcellus", Georgia, serif;                                                    /* 400 */
+  --ff-abril-fatface: "Abril Fatface", Georgia, serif;                                            /* 400 */
+  --ff-syne: "Syne", system-ui, sans-serif;                                                       /* 400 to 800 */
+  --ff-sanchez: "Sanchez", Georgia, serif;                                                        /* 400, italic */
+  --ff-courier-prime: "Courier Prime", "Courier New", Courier, monospace;                         /* 400 700, italic */
+  --ff-gravitas-one: "Gravitas One", Georgia, serif;                                              /* 400 */
+  --ff-redaction: "Redaction", Georgia, serif;                                                    /* 400 700, italic */
+  --ff-redaction-10: "Redaction 10", Georgia, serif;                                              /* 400 700, italic */
+  --ff-redaction-20: "Redaction 20", Georgia, serif;                                              /* 400 700, italic */
+  --ff-lora: "Lora", Georgia, serif;                                                              /* 400 to 700, italic */
+  --ff-jetbrains-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* 100 to 800, italic */
+}
+
+.ff-bricolage { font-family: var(--ff-bricolage); }
+.ff-crimson { font-family: var(--ff-crimson); }
+.ff-poppins { font-family: var(--ff-poppins); }
+.ff-inter { font-family: var(--ff-inter); }
+.ff-space-mono { font-family: var(--ff-space-mono); }
+.ff-marcellus { font-family: var(--ff-marcellus); }
+.ff-abril-fatface { font-family: var(--ff-abril-fatface); }
+.ff-syne { font-family: var(--ff-syne); }
+.ff-sanchez { font-family: var(--ff-sanchez); }
+.ff-courier-prime { font-family: var(--ff-courier-prime); }
+.ff-gravitas-one { font-family: var(--ff-gravitas-one); }
+.ff-redaction { font-family: var(--ff-redaction); }
+.ff-redaction-10 { font-family: var(--ff-redaction-10); }
+.ff-redaction-20 { font-family: var(--ff-redaction-20); }
+.ff-lora { font-family: var(--ff-lora); }
+.ff-jetbrains-mono { font-family: var(--ff-jetbrains-mono); }

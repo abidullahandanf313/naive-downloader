@@ -1,0 +1,5 @@
+/* The main background of every page (home, tabs, Premium, request form, login, Speech to Text).
+   A light veil over the photo keeps dark text readable. Change the veil strength here (22%), or swap the photo at /img/bg.webp. */
+:root {
+  --bg-photo: linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 22%)), url(/img/bg.webp) center / cover no-repeat, #5b7b78;
+}
