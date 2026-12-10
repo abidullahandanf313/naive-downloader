@@ -180,17 +180,21 @@ module.exports = function mountAuth(app) {
   // ---------- Premium: keys and end dates live in two Supabase tables (see supabase/premium.sql) ----------
   const premCache = new Map(), warned = new Set();
   const warnOnce = m => { if (!warned.has(m)) { warned.add(m); console.error('auth: ' + m); } };
+  async function readPremium(userId) { // the truth, straight from the database: a Date, null (no row), or an Error when the table cannot be read
+    const r = await sb('/rest/v1/premium?select=premium_until&user_id=eq.' + encodeURIComponent(userId), { method: 'GET', key: 'secret' });
+    if (!r.ok) throw new Error('Premium lookup failed: HTTP ' + r.status + ' ' + errCode(r) + ' ' + errText(r) + ' (the server key needs SELECT on public.premium: run supabase/fix_premium.sql)');
+    const d = Array.isArray(r.j) && r.j[0] ? new Date(r.j[0].premium_until) : null;
+    return d && !isNaN(d) ? d : null;
+  }
   async function premiumUntil(userId) { // Date, or null when the person has never had Premium
     const c = premCache.get(userId);
     if (c && Date.now() - c.t < (c.until && c.until > new Date() ? 30000 : 3000)) return c.until; // 'not Premium' is remembered only 3 s, so a fresh key shows up fast on every copy of the server
     try {
-      const r = await sb('/rest/v1/premium?select=premium_until&user_id=eq.' + encodeURIComponent(userId), { method: 'GET', key: 'secret' });
-      if (!r.ok) { warnOnce('Premium lookup failed (did you run supabase/premium.sql?): HTTP ' + r.status + ' ' + errCode(r) + ' ' + errText(r)); return null; }
-      const until = Array.isArray(r.j) && r.j[0] ? new Date(r.j[0].premium_until) : null;
+      const until = await readPremium(userId);
       premCache.set(userId, { until, t: Date.now() });
       if (premCache.size > 5000) premCache.delete(premCache.keys().next().value);
       return until;
-    } catch (e) { warnOnce('Premium lookup failed: ' + e.message); return null; }
+    } catch (e) { console.error('auth: ' + e.message); return null; }
   }
   const premiumInfo = until => ({ active: !!until && until > new Date(), until: until ? until.toISOString() : null });
   // for the rest of the server: await app.locals.auth.isPremium(req, res)  /  app.locals.auth.user(req, res)
@@ -318,8 +322,22 @@ module.exports = function mountAuth(app) {
       if (/used_key/.test(m)) return res.status(400).json({ error: 'This key has already been used.' });
       throw new Error('redeem failed: HTTP ' + r.status + ' ' + m + ' (did you run supabase/premium.sql?)');
     }
+    // The key is used up now. Do not trust the function's return value for the page: read back what is really SAVED, which is
+    // exactly what /me reads after a refresh. If the end date was not saved, save it here, so a refresh can never lose a paid key.
     premCache.delete(s.user.id);
-    res.json({ ok: true, premium: premiumInfo(new Date(typeof r.j === 'string' ? r.j : Date.now())) });
+    const given = typeof r.j === 'string' && !isNaN(Date.parse(r.j)) ? new Date(r.j) : null;
+    let until = await readPremium(s.user.id);
+    if (given && given > new Date() && given < new Date(Date.now() + 20 * 365 * 864e5) && (!until || until < given)) {
+      console.error('auth: redeem_license said "Premium until ' + given.toISOString() + '" but the premium table has ' + (until ? until.toISOString() : 'no row') + ' for this user: saving it now (run supabase/fix_premium.sql so the function does this itself).');
+      const id = encodeURIComponent(s.user.id), row = { premium_until: given.toISOString() };
+      let w = await sb('/rest/v1/premium?user_id=eq.' + id, { method: 'PATCH', key: 'secret', prefer: 'return=representation', body: row });
+      if (w.ok && !(Array.isArray(w.j) && w.j.length)) w = await sb('/rest/v1/premium', { method: 'POST', key: 'secret', prefer: 'return=minimal', body: { user_id: s.user.id, ...row } });
+      if (!w.ok) throw new Error('redeem: could not save Premium for ' + s.user.id + ': HTTP ' + w.status + ' ' + errCode(w) + ' ' + errText(w));
+      until = await readPremium(s.user.id);
+    }
+    if (!until || until <= new Date()) throw new Error('redeem: the key was accepted but no Premium end date is saved for ' + s.user.id + ' (read back: ' + (until ? until.toISOString() : 'nothing') + ')');
+    premCache.set(s.user.id, { until, t: Date.now() });
+    res.json({ ok: true, premium: premiumInfo(until) });
   });
 
   // Google: send the browser to Supabase, which brings it back to /login.html with the tokens

@@ -18,6 +18,8 @@ There is no yt-dlp and no FFmpeg any more, so it runs on Vercel.
 ## Premium
 Run `supabase/premium.sql` once, then make keys either by pasting `supabase/make_keys.sql` in the Supabase SQL Editor (no setup), or with `node make-keys.js 10 30 "note"` on your PC (10 keys, 30 days each). People type a key on the Premium page. Premium-only so far: the More menu links (Instagram, Pixabay, Editing Tools) and Feedback. The menu buttons point at `/go/<name>`; the server checks "signed in AND Premium active" on every click and only then redirects, so the real links never reach the browser of anyone else. Free people get an "Upgrade to Premium" popup. The real links are in `PREMIUM_LINKS` in `server.js`.
 
+If Premium disappears after a refresh: run `supabase/fix_premium.sql` once (it makes `redeem_license` save the end date and gives the server the right to read it).
+
 Note: if your `license_keys` table already had the older columns (`key_code`, `duration_days`, `is_used`, `used_by`, `used_at`), do NOT run `supabase/premium.sql` again: it would replace your own `redeem_license` function. `make_keys.sql` and `make-keys.js` fill both the old and the new columns.
 
 ## How downloads work now
