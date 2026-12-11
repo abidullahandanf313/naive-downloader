@@ -626,7 +626,7 @@ body.stt-open {
 .stt-drop { border-radius: 16px; border: 1.5px dashed #c4c4c4; background: #fafafa; }
 .stt-drop.drag { background: rgba(66, 190, 199, 0.1); border-color: #42bec7; }
 .stt-drop h3 { color: #363636; font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; }
-.stt-btn { height: 44px; border-radius: 9999px; background: #42bec7; color: #fff; font-family: var(--sans); box-shadow: 0 4px 12px rgba(66, 190, 199, 0.25); }
+.stt-btn { height: 44px; border-radius: 9999px; background: #575757; color: #fff; font-family: var(--sans); box-shadow: 0 4px 12px rgb(78 79 79 / 25%); }
 .stt-go { height: 46px; border-radius: 9999px; background: #42bec7; color: #fff; font: 600 13px / 16px var(--sans); letter-spacing: 0.02em; box-shadow: 0 4px 12px rgba(66, 190, 199, 0.25); }
 .stt-go[aria-disabled="true"] { background: #b9c0c7; box-shadow: none; opacity: 1; }
 .stt-ficon { color: #42bec7; background: rgba(66, 190, 199, 0.12); }
