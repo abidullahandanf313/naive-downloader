@@ -1,0 +1,5 @@
+/* The background of every page: the same flat light grey as the login page (/login). It is a plain colour, so it always fills the whole
+   phone screen, including the status bar at the top and the home bar at the bottom. Keep it equal to <meta name="theme-color"> in index.html. */
+:root {
+  --bg-photo: #f0f0f0;
+}
