@@ -1482,13 +1482,13 @@
     .pl-tag .pl-i { width: 13px; height: 13px; }
     .pl-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
     .pl-price b {
-      font: 700 34px / 1 "Cinzel Decorative", fantasy;
+      font: 700 34px / 1 "Cinzel Decorative", Abril Fatface;
       letter-spacing: 0.6px;
       text-shadow: 0px 0px 9px rgb(255 255 255 / 68%);
       color: #1c1c1c;
       background-clip: text;
       animation: fadeInUp 1s ease forwards;
-      font-family: fantasy;
+      font-family: Abril Fatface;
     }
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .pl-price b { animation: none; } }
@@ -1547,20 +1547,20 @@
     #plans .pl-cards { gap: 12px; }
     #plans .pl-card, #plans .pl-chart { border-radius: 16px; border: 1px solid #d1d1d1; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); }
     #plans .pl-card { padding: 16px; }
-    #plans .pl-card.pro { border-color: #42bec7; background: #fff; box-shadow: 0 0 0 3px rgba(66, 190, 199, 0.18); }
+    #plans .pl-card.pro { border-color: #990f0f; background: #fff; box-shadow: 0 0 0 3px rgb(135 0 0 / 18%); }
     #plans .pl-head { margin-bottom: 10px; }
     #plans .pl-head h3 { margin: 0; display: flex; align-items: center; gap: 8px; font: 700 16px / 24px var(--ff-inter); letter-spacing: 0; color: #363636; }
-    #plans .pl-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: 9999px; background: rgba(66, 190, 199, 0.14); color: #1e8c94; border: 0; font: 600 11px / 14px var(--ff-inter); }
+    #plans .pl-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 8px; border-radius: 9999px; background: rgb(30 189 3 / 61%); color: #101010; border: 0; font: 600 11px / 14px var(--ff-inter); }
     #plans .pl-price { margin-bottom: 8px; }
     #plans .pl-price span { font: 500 12px / 16px var(--ff-inter); letter-spacing: 0; text-transform: none; color: #666; }
     #plans .pl-card p { margin: 0 0 16px; font: 400 12px / 1.5 var(--ff-inter); color: #666; }
     #plans .pl-btn { height: auto; padding: 14px 0; border-radius: 9999px; border: 1px solid #d1d1d1; background: #fff; color: #363636; font: 600 12px / 16px var(--ff-inter); letter-spacing: 0.025em; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03); transition: all 0.2s ease-in-out; }
-    #plans .pl-btn.gold { border: 0; background: #42bec7; color: #fff; box-shadow: 0 4px 12px rgba(66, 190, 199, 0.25); }
+    #plans .pl-btn.gold { border: 0; background: #a90808e3; color: #fff; box-shadow: 0 4px 12px rgb(199 66 66 / 25%); }
     #plans .pl-btn:active { filter: none; transform: translateY(0); }
     @media (hover: hover) {
       #plans .pl-login:has(.pl-lt):hover { background: #38aab2; }
       #plans .pl-btn:hover { background: #f8f8f8; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
-      #plans .pl-btn.gold:hover { background: #38aab2; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(66, 190, 199, 0.35); }
+      #plans .pl-btn.gold:hover { background: #6f0000; transform: translateY(-1px); box-shadow: 0 6px 16px rgb(131 2 2 / 60%); }
     }
     #plans .pl-chart { margin-top: 12px; padding: 16px 12px 12px; font-family: var(--ff-inter); }
     #plans .pl-chart > h3 { margin: 0 4px 4px; font: 700 16px / 24px var(--ff-inter); color: #363636; }
@@ -2096,7 +2096,7 @@
 
         <article class="pl-card pro">
           <div class="pl-head"><h3><svg class="pl-i" aria-hidden="true"><use href="#i-crown"/></svg>Premium</h3><span class="pl-tag"><svg class="pl-i" aria-hidden="true"><use href="#i-star"/></svg>Recommended</span></div>
-          <div class="pl-price"><b>$0.36</b><span>/ month</span></div>
+          <div class="pl-price"><b>$1.94</b><span>/ year</span></div>
           <p>Unlock the complete experience.</p>
           <button class="pl-btn gold" id="plansPro" type="button">Request Upgrade</button>
         </article>
